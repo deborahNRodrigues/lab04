@@ -1,7 +1,7 @@
-FROM node:18
+FROM node:20-alpine
 WORKDIR /app
 COPY package*.json ./
-RUN npm install
+RUN npm install --omit=dev
 COPY . .
-EXPOSE 80
-CMD [ "npm", "start" ]
+EXPOSE 8080
+CMD ["npm", "start"]
